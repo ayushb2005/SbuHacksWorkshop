@@ -12,48 +12,15 @@ export default function Dashboard() {
   }, [])
 
   const fetchImages = async () => {
-    try {
-      const { data, error } = await supabase.storage.from(STORAGE_BUCKET).list('')
-      if (error) throw error
-      const imageUrls = data.map(file => ({
-        name: file.name,
-        url: supabase.storage.from(STORAGE_BUCKET).getPublicUrl(file.name).data.publicUrl
-      }))
-      setImages(imageUrls)
-    } catch (err) {
-      console.error(err)
-    } finally {
-      setLoading(false)
-    }
+
   }
 
   const handleUpload = async (e) => {
-    e.preventDefault()
-    if (!file) return
 
-    try {
-      setUploading(true)
-      const { data: { user } } = await supabase.auth.getUser()
-      const fileName = `${user.id}_${Date.now()}.${file.name.split('.').pop()}`
-      const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(fileName, file)
-      if (error) throw error
-      setFile(null)
-      fetchImages()
-    } catch (error) {
-      alert(error.message)
-    } finally {
-      setUploading(false)
-    }
   }
 
   const handleDelete = async (name) => {
-    try {
-      const { error } = await supabase.storage.from(STORAGE_BUCKET).remove([name])
-      if (error) throw error
-      fetchImages()
-    } catch (error) {
-      alert(error.message)
-    }
+
   }
 
   const handleLogout = async () => {
